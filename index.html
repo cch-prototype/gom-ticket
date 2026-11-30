@@ -2404,6 +2404,7 @@ const TBT = {
   autoSave: 'Lưu',
   autoConfirm: 'Xác nhận',
   autoAssigned: ids => `Hệ thống vừa giao ${ids.length} ticket cho bạn: ${ids.join(', ')}`,
+  autoAssignedGroups: (n, ids) => `Hệ thống vừa giao ${n} nhóm (${ids.length} ticket) cho bạn: ${ids.join(', ')}`,
   autoCount: (n, total) => `Đã chọn ${n}/${total}`,
   autoDesc: 'Chọn công việc bạn muốn nhận tự động. Hệ thống sẽ tự giao ticket của các công việc này cho bạn, và nút Nhận của các công việc này bị khoá cho tới khi bạn tắt.',
   autoTitle: 'Nhận phiếu tự động',
@@ -3218,18 +3219,35 @@ function tbAutoOpen(){
   autoModal.querySelector('.btn.pri').textContent = (MODE==='tobe' && auto.on) ? TBT.autoSave : TBT.autoConfirm;
   autoModal.classList.remove('hidden');
 }
-// Giả lập engine phân công tự động giao ticket cho mình sau khi bật (ưu tiên ngày cần gọi hôm nay, rồi quá ngày, theo D-09)
+// Giả lập engine phân công tự động: giao CẢ NHÓM cho mình (D-39, US-3 REQ-010).
+// Nhóm hợp lệ khi mọi ticket Mới của nhóm thuộc công việc mình đã chọn (BR-016).
+// Thứ tự nhóm: có ticket hẹn gọi hôm nay, rồi quá ngày (D-09); rồi ngày cần gọi sớm nhất, rồi ngày tạo.
+// Không vượt trần ticket active theo từng công việc (BR-018); trần 5 lấy từ DB ngày 30/11/2026, mọi công việc đang bằng 5.
+const TB_AUTO_CAP = 5;
 function tbAutoAssignDemo(){
   if(MODE!=='tobe' || !auto.on) return;
   const today = new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
   const day = t => t.callScheduledDate ? new Date(tbT(t.callScheduledDate)+7*3600e3).toISOString().slice(0,10) : null;
   const rank = t => { const d=day(t); return d===today ? 0 : (d && d<today ? 1 : 2); };
-  const pick = TICKETS.filter(t=>t.status==='OPEN' && auto.flows.includes(t.businessFlowId) && tbNorm(t.phone))
-    .sort((a,b)=>rank(a)-rank(b) || tbT(a.callScheduledDate)-tbT(b.callScheduledDate) || tbT(a.createdAt)-tbT(b.createdAt)).slice(0,2);
-  if(!pick.length) return;
-  pick.forEach(t=>{ logAssign(t,TBT.systemName,ME.name,'AUTO'); t.status='ASSIGNED'; t.assignedAgentId=ME.id; t.assignedAgentName=ME.name; t.assignedBy=TBT.systemName; t.assignedAt=nowIso(); t.updatedAt=nowIso(); });
-  TB.fresh = new Set(pick.map(t=>t.id)); TB.snap=null; render();
-  toast('success', TBT.autoAssigned(pick.map(t=>short(t.id))));
+  const groups = {};
+  TICKETS.filter(t=>t.status==='OPEN' && tbNorm(t.phone)).forEach(t=>{ const k=tbKey(t); (groups[k]=groups[k]||[]).push(t); });
+  const load = {};
+  TICKETS.filter(t=>t.assignedAgentId===ME.id && (t.status==='ASSIGNED'||t.status==='IN_PROGRESS')).forEach(t=>{ load[t.businessFlowId]=(load[t.businessFlowId]||0)+1; });
+  const key = g => [Math.min(...g.map(rank)), Math.min(...g.map(t=>tbT(t.callScheduledDate))), Math.min(...g.map(t=>tbT(t.createdAt)))];
+  const cmp = (a,b) => { const x=key(a), y=key(b); for(let i=0;i<x.length;i++) if(x[i]!==y[i]) return x[i]<y[i]?-1:1; return 0; };
+  const cand = Object.values(groups).filter(g=>g.every(t=>auto.flows.includes(t.businessFlowId))).sort(cmp);
+  const picked = [];
+  cand.forEach(g=>{
+    const need = {}; g.forEach(t=>{ need[t.businessFlowId]=(need[t.businessFlowId]||0)+1; });
+    if(Object.keys(need).some(f=>(load[f]||0)+need[f] > TB_AUTO_CAP)) return;
+    Object.keys(need).forEach(f=>{ load[f]=(load[f]||0)+need[f]; });
+    picked.push(g);
+  });
+  if(!picked.length) return;
+  const all = picked.flat();
+  all.forEach(t=>{ logAssign(t,TBT.systemName,ME.name,'AUTO'); t.status='ASSIGNED'; t.assignedAgentId=ME.id; t.assignedAgentName=ME.name; t.assignedBy=TBT.systemName; t.assignedAt=nowIso(); t.updatedAt=nowIso(); });
+  TB.fresh = new Set(all.map(t=>t.id)); TB.snap=null; render();
+  toast('success', TBT.autoAssignedGroups(picked.length, all.map(t=>short(t.id))));
   setTimeout(()=>{ TB.fresh=null; if(MODE==='tobe') render(); }, 8000);
 }
 function tbAutoBoxes(){ return [...autoList.querySelectorAll('.tb-alist input')]; }
