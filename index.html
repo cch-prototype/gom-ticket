@@ -526,6 +526,13 @@ td.callcol{padding:4px 8px;font-size:0;overflow:visible}
 .mv-empty{color:var(--muted);padding:24px!important}
 .mv-notes{padding:10px 14px;font-size:13px;color:#4b5563}
 .mv-notes ul{margin:6px 0 0;padding-left:18px}
+.mv-filter .mv-q{height:32px;border:1px solid #d1d5db;border-radius:5px;padding:0 8px;font:inherit;min-width:220px}
+.mv-cards{grid-template-columns:repeat(5,1fr)}
+.mv-wrap table{min-width:1300px}
+.mv-wrap td:nth-child(-n+3){text-align:center}
+.mv-wrap td:first-child{text-align:left;white-space:nowrap}
+.mv-pager{display:flex;align-items:center;gap:4px;padding-top:10px;font-size:13px;color:var(--muted)}
+.mv-pager .btn{min-width:32px;padding:4px 8px}
 /* Trang Chi tiết phóng theo chữ chính 14px như Danh sách (Hưng 09/11). Tag trạng thái, công việc giữ 12px như Danh sách. */
 #vDetail{font-size:14px}
 #vDetail .kv{font-size:14px;grid-template-columns:140px 1fr;gap:8px 10px}
@@ -2541,19 +2548,20 @@ const TBT = {
   mvSample: 'Dữ liệu mẫu',
   mvDate: 'Ngày', mvHours: 'Khung giờ', mvHoursVal: (n,t) => `${n}/${t} khung giờ`, mvAll: 'Chọn tất cả', mvNone: 'Bỏ chọn',
   mvHoursErr: 'Vui lòng chọn ít nhất một khung giờ',
-  mvGroupLead: 'Nhóm/ Trưởng nhóm', mvAgentF: 'Nhân viên', mvFlow: 'Loại công việc', mvSlaF: 'Tình trạng SLA xử lý', mvCheckin: 'Trạng thái checkin',
-  mvAllOpt: 'Tất cả', mvSlaG: 'Trễ SLA ≤ 10%', mvSlaA: 'Trễ SLA 10–20%', mvSlaR: 'Trễ SLA > 20%',
+  mvAgentF: 'Nhân viên', mvAgentPh: 'Nhập mã hoặc tên nhân viên', mvFlow: 'Loại công việc', mvOnlineF: 'Trạng thái online',
+  mvAllOpt: 'Tất cả',
   mvSearch: 'Tìm kiếm', mvResetTip: 'Đặt lại bộ lọc mặc định',
   mvOverview: 'Tổng quan hiệu suất',
   mvKTotal: 'Tổng ticket', mvAsOf: (d,t) => `${d} · ${t}`,
   mvKDoneAll: 'Ticket đã xử lý', mvKNotYet: 'Ticket chưa xử lý', mvUnasg: 'Chưa phân công', mvAssignedNotOpen: 'Đã phân công, chưa mở',
-  mvKLate: 'Ticket trễ SLA', mvRate: 'Tỉ lệ', mvKOnline: 'Sale online', mvKAsg: 'TG phân công TB', mvAsgSub: 'Từ lúc tạo ticket đến lúc giao cho agent',
+  mvKOnline: 'Sale online', mvKAsg: 'TG phân công TB', mvAsgSub: 'Từ lúc tạo ticket đến lúc giao cho agent',
   mvDelay: t => `Thời gian ghi nhận tới <b>${t}</b>. Delay dữ liệu ≤ 5 phút.`, mvReload: 'Tải lại', mvReloaded: 'Đã tải lại số liệu',
   mvLvLabel: 'Mức số lượng:', mvLo: 'Thấp', mvMid: 'Trung bình', mvHi: 'Cao', mvSalesSt: 'Trạng thái Sales:',
-  mvSort: 'Sắp xếp theo:', mvSortQty: 'Số lượng ticket', mvSortLate: 'Tỉ lệ trễ SLA', mvSortName: 'Tên nhân viên',
-  mvGroup: 'Nhóm', mvLead: 'Trưởng nhóm', mvAgent: 'Nhân viên', mvAssigned: 'Đã phân công', mvDoing: 'Đang xử lý', mvDone: 'Hoàn thành', mvTotal: 'Tổng', mvAct: 'Thao tác',
-  mvLate: 'Trễ SLA', mvCheckout: 'Checkout', mvCheckoutTip: 'Đề xuất: Sale Lead checkout agent khỏi ca. MoM 19/11 chưa nhắc, chưa làm trong demo.',
-  mvCellTip: (n,l,d) => `${n} ticket đã xử lý trong khung giờ (${d} Hoàn thành), ${l} trễ SLA`,
+  mvSort: 'Sắp xếp theo:', mvSortQty: 'Số lượng ticket', mvSortName: 'Tên nhân viên',
+  mvPageInfo: (a,b,n) => `${a}–${b} trên ${n} nhân viên`,
+  mvAgent: 'Nhân viên', mvAssigned: 'Đã phân công', mvDoing: 'Đang xử lý', mvDone: 'Hoàn thành', mvTotal: 'Tổng', mvAct: 'Thao tác',
+  mvCheckout: 'Checkout', mvCheckoutTip: 'Đề xuất: Sale Lead checkout agent khỏi ca. MoM 19/11 chưa nhắc, chưa làm trong demo.',
+  mvCellTip: (n,d) => `${n} ticket đã xử lý trong khung giờ (${d} Hoàn thành)`,
   mvEmpty: 'Không có nhân viên phù hợp bộ lọc',
   mvNoRight: 'Bạn không có quyền xem Hiệu suất phân công',
   mvProp: 'ĐỀ XUẤT', mvPropTip: 'Ngoài phạm vi tối thiểu BU nêu ở MoM 19/11, BA đề xuất thêm, chưa ai xác nhận',
@@ -2562,8 +2570,9 @@ const TBT = {
     'BU yêu cầu (MoM 19/11): Sale Lead xem số ticket mỗi agent đã xử lý, chia theo khung giờ. Số liệu trễ tối đa 5 phút. Chỉ Sale Lead xem được.',
     'Chưa chốt: "đã xử lý" đang đếm theo lúc agent ghi Kết quả xử lý. Nếu BU chốt đếm theo lúc ticket Hoàn thành thì số trong ô sẽ đổi.',
     'Cách đọc: Tổng ticket = Đã xử lý + Chưa xử lý. Mỗi dòng: Tổng = Đã phân công + Đang xử lý + Hoàn thành.',
-    'Màu ô do BA đặt tạm: Thấp dưới 15, Trung bình 15–29, Cao từ 30 ticket mỗi khung giờ. Chấm SLA: tỉ lệ ticket trong ô xử lý đúng hạn.',
-    'Các thẻ Trễ SLA, Sale online, TG phân công TB và nút Checkout là đề xuất thêm, BU xem có cần không.',
+    'Màu ô do BA đặt tạm: Thấp dưới 15, Trung bình 15–29, Cao từ 30 ticket mỗi khung giờ.',
+    'CCH chưa có nhóm và trưởng nhóm, nên Sale Lead thấy toàn bộ nhân viên, chia 20 người mỗi trang. Có ô tìm theo mã hoặc tên.',
+    'Thẻ TG phân công TB và nút Checkout là đề xuất thêm, BU xem có cần không.',
   ],
 };
 /* ---------- Dữ liệu minh họa thêm (chỉ nạp khi vào To-Be, gỡ khi về As-Is) ---------- */
@@ -3695,102 +3704,103 @@ function tbOnHangup(connected){
 }
 /* ---------- Management view: Hiệu suất phân công (chỉ To-Be, chỉ vai Sale Lead) ----------
    Nguồn: MoM workshop BU 19/11/2026 mục 1 (05-review/notes/2026-11-19_MoM-workshop-BU_nhap.md).
-   Bố cục tham khảo ảnh màn "Hiệu suất phân công" production v8.6.35 Hưng gửi 10/12. Chưa xác minh màn đó là của CI.
+   Bố cục tham khảo ảnh màn "Hiệu suất phân công" production v8.6.35 Hưng gửi 10/12.
+   Hưng 10/12: CCH chưa có SLA, chưa có nhóm, chưa có trưởng nhóm → bỏ hết các phần đó. Sale Lead thấy toàn bộ agent, chia trang.
    - Đã chốt (MoM): Sale Lead xem số ticket mỗi agent đã xử lý theo khung giờ; số liệu trễ tối đa 5 phút; chỉ Sale Lead xem.
-   - BA suy ra / đề xuất: cách đếm "đã xử lý", ngưỡng màu, thẻ Trễ SLA, Sale online, TG phân công TB, nút Checkout.
+   - BA suy ra / đề xuất: cách đếm "đã xử lý", ngưỡng màu, thẻ TG phân công TB, nút Checkout, 20 agent mỗi trang.
+   - Online/offline: CCH có trạng thái này (routing_policy.auto_return_on_offline, SRC-002 §3).
    - Toàn bộ số liệu là DỮ LIỆU MẪU sinh cố định theo seed, mọi con số tính từ cùng một bảng MV.cells. */
 const MV_HOURS = [7,8,9,10,11,12,13,14,15,16,17,18,19];
 const MV_NOW = {h:14, txt:'14:56:12'}; // Đồng hồ demo cố định để ảnh test không đổi theo giờ chạy
+const MV_PAGE = 20; // Đề xuất: 20 agent mỗi trang
 const MV_LV = n => n>=30 ? 'hi' : n>=15 ? 'mid' : n>0 ? 'lo' : ''; // Ngưỡng màu: BA đặt
-const MV_SLA = p => p>=90 ? 'g' : p>=80 ? 'a' : 'r';
-const MV = {built:false, agents:[], cells:{}, open:{}, unassigned:{}, asgSec:[], f:null, sort:'qty'};
+const MV = {built:false, agents:[], cells:{}, open:{}, unassigned:{}, asgSec:[], f:null, sort:'qty', page:1};
 function mvRand(seed){ let s = seed>>>0; return () => (s = (s*1664525 + 1013904223)>>>0) / 4294967296; }
 function mvBuild(){
   if(MV.built) return; MV.built = true;
   const r = mvRand(19112026);
-  const groups = [{g:'Nhóm Voucher', lead:'10021 - Lê Thu Hà'}, {g:'Nhóm Mãn tính', lead:'10034 - Trần Minh Khoa'}];
-  const names = ['10101 - Nguyễn Hoài An','10102 - Phạm Gia Bảo','10103 - Đỗ Ngọc Châu','10104 - Võ Thanh Duyên','10105 - Huỳnh Minh Đức',
-                 '10106 - Bùi Khánh Linh','10107 - Lý Quốc Huy','10108 - Đặng Mỹ Hạnh','10109 - Phan Tuấn Kiệt','10110 - Mai Thảo Vy'];
-  MV.agents = names.map((n,i)=>({id:n.slice(0,5), name:n, ...groups[i<5?0:1], online: i!==3 && i!==8, from: i%4===2 ? 8 : 7}));
-  MV.agents.forEach((a,i)=>{
-    const speed = 0.55 + r()*0.6;
+  const ho = ['Nguyễn','Trần','Lê','Phạm','Hoàng','Huỳnh','Võ','Đặng','Bùi','Đỗ','Phan','Lý','Mai','Trương','Ngô'];
+  const lot = ['Thị','Văn','Ngọc','Minh','Thanh','Hoài','Gia','Khánh','Mỹ','Quốc','Thu','Hải'];
+  const ten = ['An','Bảo','Châu','Duyên','Đức','Linh','Huy','Hạnh','Kiệt','Vy','Trâm','Nhi','Phúc','Tâm','Yến','Long','Hằng','Quân','Thảo','Nam','Hà','Khoa','Ly','Tú'];
+  MV.agents = Array.from({length:46}, (_,i)=>{
+    const name = `${10101+i} - ${ho[Math.floor(r()*ho.length)]} ${lot[Math.floor(r()*lot.length)]} ${ten[Math.floor(r()*ten.length)]}`;
+    return {id:String(10101+i), name, online: r()>0.18, from: r()<0.25 ? 8 : 7};
+  });
+  MV.agents.forEach(a=>{
+    const speed = 0.45 + r()*0.75;
     MV.cells[a.id] = {}; MV.open[a.id] = {};
     MV_HOURS.forEach(h=>{
-      if(h<a.from || h>MV_NOW.h || (!a.online && h===MV_NOW.h)) return; // agent offline: đã checkout trước khung hiện tại
-      const part = h===MV_NOW.h ? 0.95 : 1, sh = (h===12 ? 0.45 : 1); // 12h nghỉ trưa, khung hiện tại mới chạy gần hết
+      if(h<a.from || h>MV_NOW.h || (!a.online && h===MV_NOW.h)) return; // agent offline: đã rời ca trước khung hiện tại
+      const part = h===MV_NOW.h ? 0.95 : 1, sh = (h===12 ? 0.45 : 1); // 12h nghỉ trưa
       MV.cells[a.id][h] = {};
       FLOWS.forEach((f,k)=>{
-        const base = [16,10,8][k];
-        const n = Math.round(base*speed*sh*part*(0.7+r()*0.6));
-        const late = i===7 ? Math.round(n*(0.12+r()*0.1)) : (r()<0.25 ? Math.round(n*r()*0.15) : 0);
-        const done = h<=MV_NOW.h-2 ? n - (r()<0.3?1:0) : Math.round(n*(0.6+r()*0.3)); // ticket xử lý lâu hơn chưa Hoàn thành
-        MV.cells[a.id][h][f.id] = {n, late, done:Math.max(0,done)};
+        const n = Math.round([16,10,8][k]*speed*sh*part*(0.7+r()*0.6));
+        const done = h<=MV_NOW.h-2 ? n - (r()<0.3?1:0) : Math.round(n*(0.6+r()*0.3)); // ticket gần đây chưa Hoàn thành hết
+        MV.cells[a.id][h][f.id] = {n, done:Math.max(0,done)};
       });
     });
     FLOWS.forEach(f=>{ MV.open[a.id][f.id] = a.online ? Math.floor(r()*3) : 0; });
   });
-  FLOWS.forEach((f,k)=>{ MV.unassigned[f.id] = [9,6,4][k]; });
+  FLOWS.forEach((f,k)=>{ MV.unassigned[f.id] = [24,15,11][k]; });
   MV.asgSec = Array.from({length:40}, ()=> 90 + Math.floor(r()*240));
   MV.f = mvDefaults();
 }
-function mvDefaults(){ return {hours:MV_HOURS.slice(), group:'', agent:'', flow:'', sla:'', checkin:''}; }
+function mvDefaults(){ return {hours:MV_HOURS.slice(), agent:'', flow:'', online:''}; }
 // Tổng hợp theo bộ lọc. "Đã xử lý" = agent đã ghi Kết quả xử lý trong khung giờ đó (BA suy ra, chờ BU chốt thời điểm Hoàn thành).
 function mvAgg(){
-  const f = MV.f, flows = f.flow ? [f.flow] : FLOWS.map(x=>x.id);
-  const rows = MV.agents.filter(a=> (!f.group || a.g===f.group) && (!f.agent || a.id===f.agent) && (!f.checkin || (f.checkin==='on')===a.online)).map(a=>{
-    const hrs = {}; let n=0, late=0, done=0;
+  const f = MV.f, flows = f.flow ? [f.flow] : FLOWS.map(x=>x.id), q = f.agent.trim().toLowerCase();
+  const rows = MV.agents.filter(a=> (!q || a.name.toLowerCase().includes(q)) && (!f.online || (f.online==='on')===a.online)).map(a=>{
+    const hrs = {}; let n=0, done=0;
     MV_HOURS.forEach(h=>{
       const c = MV.cells[a.id][h]; if(!c){ hrs[h]=null; return; }
       if(!f.hours.includes(h)){ hrs[h]=undefined; return; }
-      const s = flows.reduce((o,id)=>({n:o.n+c[id].n, late:o.late+c[id].late, done:o.done+c[id].done}),{n:0,late:0,done:0});
-      hrs[h] = s; n+=s.n; late+=s.late; done+=s.done;
+      const s = flows.reduce((o,id)=>({n:o.n+c[id].n, done:o.done+c[id].done}),{n:0,done:0});
+      hrs[h] = s; n+=s.n; done+=s.done;
     });
     const open = flows.reduce((s,id)=>s+MV.open[a.id][id],0);
-    return {a, hrs, n, late, done, doing:n-done, open, total:n+open, latePct: n ? late*100/n : 0};
-  }).filter(x=> !f.sla || (f.sla==='g' ? x.latePct<=10 : f.sla==='a' ? x.latePct>10 && x.latePct<=20 : x.latePct>20));
-  const S = rows.reduce((o,x)=>({n:o.n+x.n, late:o.late+x.late, done:o.done+x.done, open:o.open+x.open}),{n:0,late:0,done:0,open:0});
-  S.unasg = (f.agent||f.group||f.checkin||f.sla) ? 0 : flows.reduce((s,id)=>s+MV.unassigned[id],0); // ticket chưa phân công không thuộc agent nào
+    return {a, hrs, n, done, doing:n-done, open, total:n+open};
+  });
+  const S = rows.reduce((o,x)=>({n:o.n+x.n, done:o.done+x.done, open:o.open+x.open}),{n:0,done:0,open:0});
+  S.unasg = (q||f.online) ? 0 : flows.reduce((s,id)=>s+MV.unassigned[id],0); // ticket chưa phân công không thuộc agent nào
   S.notYet = S.unasg + S.open; S.total = S.n + S.notYet;
-  const ag = MV.agents.filter(a=>!f.group || a.g===f.group);
-  S.on = ag.filter(a=>a.online).length; S.off = ag.length - S.on;
+  S.on = MV.agents.filter(a=>a.online).length; S.off = MV.agents.length - S.on;
   const sec = Math.round(MV.asgSec.reduce((s,x)=>s+x,0)/MV.asgSec.length); S.asg = `${String(Math.floor(sec/60)).padStart(2,'0')} phút ${String(sec%60).padStart(2,'0')} giây`;
-  const k = MV.sort;
-  rows.sort((p,q)=> k==='name' ? p.a.name.localeCompare(q.a.name) : k==='late' ? q.latePct-p.latePct : q.n-p.n);
+  rows.sort((p,q2)=> MV.sort==='name' ? p.a.name.localeCompare(q2.a.name) : q2.total-p.total); // Số lượng ticket = cột Tổng
   return {rows, S};
 }
 const mvFmt = n => n.toLocaleString('vi-VN');
-const mvPct = p => p.toFixed(2).replace('.',',').replace(/,00$/,'')+'%';
-const mvProp = t => `<span class="tb-b tb-b-ba" title="${TBT.mvPropTip}">${TBT.mvProp}</span>`;
+const mvProp = () => `<span class="tb-b tb-b-ba" title="${TBT.mvPropTip}">${TBT.mvProp}</span>`;
 function mvOpts(list, val, all){ return `<option value="">${all}</option>` + list.map(([v,l])=>`<option value="${v}"${v===val?' selected':''}>${l}</option>`).join(''); }
 function mvRender(){
   mvBuild();
   const {rows, S} = mvAgg(), f = MV.f, T = TBT;
-  const groups = [...new Set(MV.agents.map(a=>a.g))];
+  const pages = Math.max(1, Math.ceil(rows.length/MV_PAGE)); MV.page = Math.min(MV.page, pages);
+  const view = rows.slice((MV.page-1)*MV_PAGE, MV.page*MV_PAGE);
   const hourBox = MV_HOURS.map(h=>`<label><input type="checkbox" value="${h}" ${f.hours.includes(h)?'checked':''}> ${h}h</label>`).join('');
   const card = (cls, title, big, sub, badge='') => `<div class="mv-card ${cls}"><div class="mv-ct">${title}${badge}</div><div class="mv-big">${big}</div>${sub}</div>`;
   const line = (l,v,c='') => `<div class="mv-ln"><span>${l}</span><b class="${c}">${v}</b></div>`;
-  const today = new Date(); const dd = iso(today);
-  const head = `<tr><th>${T.mvGroup}</th><th>${T.mvLead}</th><th>${T.mvAgent}</th>${MV_HOURS.map(h=>`<th class="mv-h${h===MV_NOW.h?' now':''}">${h}h</th>`).join('')}<th class="mv-sep">${T.mvAssigned}</th><th>${T.mvDoing}</th><th>${T.mvDone}</th><th>${T.mvTotal}</th><th>${T.mvAct}</th></tr>`;
-  const body = rows.length ? rows.map(x=>`<tr><td>${x.a.g}</td><td>${x.a.lead}</td><td><span class="mv-dot ${x.a.online?'on':'off'}"></span>${x.a.name}</td>`
+  const dd = iso(new Date());
+  const head = `<tr><th>${T.mvAgent}</th>${MV_HOURS.map(h=>`<th class="mv-h${h===MV_NOW.h?' now':''}">${h}h</th>`).join('')}<th class="mv-sep">${T.mvAssigned}</th><th>${T.mvDoing}</th><th>${T.mvDone}</th><th>${T.mvTotal}</th><th>${T.mvAct}</th></tr>`;
+  const body = view.length ? view.map(x=>`<tr><td><span class="mv-dot ${x.a.online?'on':'off'}"></span>${x.a.name}</td>`
       + MV_HOURS.map(h=>{ const c = x.hrs[h];
           if(c===null || c===undefined) return `<td class="mv-c mv-na">${c===null && h<=MV_NOW.h ? '---' : '–'}</td>`;
-          const p = c.n ? (c.n-c.late)*100/c.n : 100;
-          return `<td class="mv-c ${MV_LV(c.n)}" title="${T.mvCellTip(c.n,c.late,c.done)}">${c.n}<i class="mv-sla ${MV_SLA(p)}"></i></td>`; }).join('')
-      + `<td class="mv-sep">${x.open}</td><td>${x.doing}</td><td>${x.done}</td>`
-      + `<td><b><span class="mv-dot ${x.a.online?'on':'off'}"></span>${x.total}</b><div class="mv-late${x.latePct>10?' bad':''}">${T.mvLate} ${mvPct(x.latePct)}</div></td>`
+          return `<td class="mv-c ${MV_LV(c.n)}" title="${T.mvCellTip(c.n,c.done)}">${c.n}</td>`; }).join('')
+      + `<td class="mv-sep">${x.open}</td><td>${x.doing}</td><td>${x.done}</td><td><b>${x.total}</b></td>`
       + `<td><button class="btn" disabled title="${T.mvCheckoutTip}">${T.mvCheckout}</button></td></tr>`).join('')
-    : `<tr><td colspan="${MV_HOURS.length+8}" class="mv-empty">${T.mvEmpty}</td></tr>`;
+    : `<tr><td colspan="${MV_HOURS.length+6}" class="mv-empty">${T.mvEmpty}</td></tr>`;
+  const pager = `<div class="mv-pager"><span>${T.mvPageInfo(rows.length ? (MV.page-1)*MV_PAGE+1 : 0, Math.min(MV.page*MV_PAGE, rows.length), rows.length)}</span><span style="flex:1"></span>`
+    + `<button class="btn" ${MV.page<=1?'disabled':''} onclick="MV.page--;mvRender()">‹</button>`
+    + Array.from({length:pages},(_,i)=>`<button class="btn${i+1===MV.page?' pri':''}" onclick="MV.page=${i+1};mvRender()">${i+1}</button>`).join('')
+    + `<button class="btn" ${MV.page>=pages?'disabled':''} onclick="MV.page++;mvRender()">›</button></div>`;
   document.getElementById('vMgmt').innerHTML = `
   <div class="mv-top"><span class="link" onclick="location.hash='#tobe/tickets'">${T.mvBack}</span><h1>${T.mvTitle}</h1><span class="mv-sample">${T.mvSample}</span></div>
   <div class="card mv-filter">
     <div><label>${T.mvDate}</label><input type="date" id="mvDate" value="${dd}" max="${dd}"></div>
     <div class="mv-hours"><label><span class="req">*</span> ${T.mvHours}</label><button class="btn mv-hbtn" onclick="document.getElementById('mvHourPop').classList.toggle('hidden')">${T.mvHoursVal(f.hours.length, MV_HOURS.length)} ⌄</button>
       <div id="mvHourPop" class="mv-hpop hidden">${hourBox}<div class="mv-hall"><a onclick="mvHoursAll(true)">${T.mvAll}</a> · <a onclick="mvHoursAll(false)">${T.mvNone}</a></div></div></div>
-    <div><label>${T.mvGroupLead}</label><select id="mvGroup">${mvOpts(groups.map(g=>[g,g]), f.group, T.mvAllOpt)}</select></div>
-    <div><label>${T.mvAgentF}</label><select id="mvAgentSel">${mvOpts(MV.agents.filter(a=>!f.group||a.g===f.group).map(a=>[a.id,a.name]), f.agent, T.mvAllOpt)}</select></div>
+    <div><label>${T.mvAgentF}</label><input id="mvAgentQ" class="mv-q" placeholder="${T.mvAgentPh}" value="${tbEsc(f.agent)}" onkeydown="if(event.key==='Enter')mvApply()"></div>
     <div><label>${T.mvFlow}</label><select id="mvFlow">${mvOpts(FLOWS.map(x=>[x.id,x.name]), f.flow, T.mvAllOpt)}</select></div>
-    <div><label>${T.mvSlaF}</label><select id="mvSla">${mvOpts([['g',T.mvSlaG],['a',T.mvSlaA],['r',T.mvSlaR]], f.sla, T.mvAllOpt)}</select></div>
-    <div><label>${T.mvCheckin}</label><select id="mvCheckin">${mvOpts([['on','Online'],['off','Offline']], f.checkin, T.mvAllOpt)}</select></div>
+    <div><label>${T.mvOnlineF}</label><select id="mvOnline">${mvOpts([['on','Online'],['off','Offline']], f.online, T.mvAllOpt)}</select></div>
     <div class="mv-fbtn"><button class="btn pri" onclick="mvReset()" title="${T.mvResetTip}">⟳</button><button class="btn pri" onclick="mvApply()">${T.mvSearch}</button></div>
   </div>
   <h2 class="mv-h2">${T.mvOverview}</h2>
@@ -3798,32 +3808,30 @@ function mvRender(){
     ${card('c1', T.mvKTotal, mvFmt(S.total), `<div class="mv-sub">${T.mvAsOf(vn(dd), MV_NOW.txt.slice(0,5))}</div>`)}
     ${card('c2', T.mvKDoneAll, mvFmt(S.n), line(T.mvDoing, mvFmt(S.n-S.done), 'amb') + line(T.mvDone, mvFmt(S.done)))}
     ${card('c3', T.mvKNotYet, mvFmt(S.notYet), line(T.mvUnasg, mvFmt(S.unasg)) + line(T.mvAssignedNotOpen, mvFmt(S.open)))}
-    ${card('c4', T.mvKLate, mvFmt(S.late), line(T.mvRate, mvPct(S.n ? S.late*100/S.n : 0), 'red'), mvProp())}
-    ${card('c5', T.mvKOnline, mvFmt(S.on), line('Offline', mvFmt(S.off)), mvProp())}
+    ${card('c5', T.mvKOnline, mvFmt(S.on), line('Offline', mvFmt(S.off)))}
     ${card('c6', T.mvKAsg, S.asg, `<div class="mv-sub">${T.mvAsgSub}</div>`, mvProp())}
   </div>
   <div class="card mv-delay"><span class="mv-warn">⚠</span> ${T.mvDelay(MV_NOW.txt)}<span style="flex:1"></span><button class="btn" onclick="mvReload()">⟳ ${T.mvReload}</button></div>
   <div class="card mv-tbl">
     <div class="mv-legend"><b>${T.mvLvLabel}</b><span class="mv-sw lo"></span>${T.mvLo}<span class="mv-sw mid"></span>${T.mvMid}<span class="mv-sw hi"></span>${T.mvHi}
-      <span class="mv-bar"></span><b>SLA:</b><i class="mv-sla g"></i>≥90%<i class="mv-sla a"></i>80-89%<i class="mv-sla r"></i>&lt;80%
       <span class="mv-bar"></span><b>${T.mvSalesSt}</b><span class="mv-dot on"></span>Online<span class="mv-dot off"></span>Offline
-      <span style="flex:1"></span><label>${T.mvSort} <select id="mvSort" onchange="MV.sort=this.value;mvRender()">${[['qty',T.mvSortQty],['late',T.mvSortLate],['name',T.mvSortName]].map(([v,l])=>`<option value="${v}"${v===MV.sort?' selected':''}>${l}</option>`).join('')}</select></label></div>
+      <span style="flex:1"></span><label>${T.mvSort} <select id="mvSort" onchange="MV.sort=this.value;MV.page=1;mvRender()">${[['qty',T.mvSortQty],['name',T.mvSortName]].map(([v,l])=>`<option value="${v}"${v===MV.sort?' selected':''}>${l}</option>`).join('')}</select></label></div>
     <div class="mv-wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    ${pager}
   </div>
   <div class="card mv-notes"><b>${T.mvNotesTitle}</b><ul>${T.mvNotes.map(n=>`<li>${n}</li>`).join('')}</ul></div>`;
-  document.getElementById('mvGroup').onchange = e => { MV.f.group = e.target.value; MV.f.agent=''; const s=document.getElementById('mvAgentSel'); s.innerHTML = mvOpts(MV.agents.filter(a=>!e.target.value||a.g===e.target.value).map(a=>[a.id,a.name]), '', TBT.mvAllOpt); };
 }
 function mvReadForm(){
   const g = id => document.getElementById(id).value;
   const hrs = [...document.querySelectorAll('#mvHourPop input:checked')].map(x=>+x.value);
   if(!hrs.length){ toast('error', TBT.mvHoursErr); return null; }
-  return {hours:hrs, group:g('mvGroup'), agent:g('mvAgentSel'), flow:g('mvFlow'), sla:g('mvSla'), checkin:g('mvCheckin')};
+  return {hours:hrs, agent:g('mvAgentQ'), flow:g('mvFlow'), online:g('mvOnline')};
 }
-function mvApply(){ const f = mvReadForm(); if(!f) return; MV.f = f; mvRender(); }
-function mvReset(){ MV.f = mvDefaults(); mvRender(); }
+function mvApply(){ const f = mvReadForm(); if(!f) return; MV.f = f; MV.page = 1; mvRender(); }
+function mvReset(){ MV.f = mvDefaults(); MV.page = 1; mvRender(); }
 function mvReload(){ mvRender(); toast('success', TBT.mvReloaded); }
 function mvHoursAll(on){ document.querySelectorAll('#mvHourPop input').forEach(x=>x.checked=on); }
-// Nút mở màn: cạnh nút Làm lại demo, chỉ hiện ở To-Be khi vai Sale Lead (MoM 19/11 mục 1: chỉ Sale Lead xem)
+// Nút mở màn: cạnh nút Refresh, chỉ hiện ở To-Be khi vai Sale Lead (MoM 19/11 mục 1: chỉ Sale Lead xem)
 function mvSyncBtn(){
   let b = document.getElementById('mvBtn'); const rs = document.getElementById('tbReset');
   if(!rs) return;
