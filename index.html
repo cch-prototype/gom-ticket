@@ -469,6 +469,63 @@ td.callcol{padding:4px 8px;font-size:0;overflow:visible}
 .tb-kq.empty{color:var(--muted)}
 .tb-lock{color:var(--muted)}
 /*TOBE:END css*/
+
+/* ---------- Management view: Hiệu suất phân công (tobe/17-management-view.js) ---------- */
+.mv-open{margin-left:6px;border-color:var(--primary);color:var(--primary)}
+#vMgmt{display:flex;flex-direction:column;gap:12px}
+#vMgmt.hidden{display:none}
+.mv-top{display:flex;align-items:center;gap:14px}
+.mv-top h1{font-size:18px;margin:0}
+.mv-sample{background:var(--amber-50);color:var(--amber);border:1px solid #f5c98c;border-radius:4px;font-size:12px;font-weight:600;padding:1px 8px}
+.mv-filter{display:flex;flex-wrap:wrap;gap:12px;padding:14px 16px;align-items:flex-end}
+.mv-filter>div{display:flex;flex-direction:column;gap:4px;min-width:150px;position:relative}
+.mv-filter label{color:var(--muted);font-size:13px}
+.mv-filter input[type=date],.mv-filter select{height:32px;border:1px solid #d1d5db;border-radius:5px;padding:0 8px;font:inherit;background:#fff}
+.mv-filter .req{color:var(--red)}
+.mv-hbtn{height:32px;text-align:left;min-width:150px}
+.mv-hpop{position:absolute;top:58px;left:0;z-index:6;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:8px 10px;display:grid;grid-template-columns:repeat(4,60px);gap:4px 8px}
+.mv-hpop.hidden{display:none}
+.mv-hpop label{color:var(--text);font-size:13px;white-space:nowrap}
+.mv-hall{grid-column:1/-1;font-size:12px;border-top:1px solid var(--line);padding-top:4px}
+.mv-hall a{color:var(--primary);cursor:pointer}
+.mv-fbtn{flex-direction:row!important;gap:6px!important;min-width:0!important;margin-left:auto}
+.mv-h2{font-size:16px;margin:4px 0 0}
+.mv-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.mv-card{border-radius:8px;padding:12px 14px;border:1px solid var(--line);min-height:124px}
+.mv-card.c1{background:#efedff}.mv-card.c2{background:#e8f6f4}.mv-card.c3{background:#fff8e1}
+.mv-card.c4{background:#fdeef1}.mv-card.c5{background:#e8f4fd}.mv-card.c6{background:#eef0f5}
+.mv-ct{display:flex;gap:6px;align-items:center;font-weight:600;color:#374151}
+.mv-big{font-size:24px;font-weight:700;margin:4px 0 6px}
+.mv-card.c6 .mv-big{font-size:18px}
+.mv-sub{color:var(--muted);font-size:13px}
+.mv-ln{display:flex;justify-content:space-between;font-size:13px;color:#4b5563;line-height:22px}
+.mv-ln b{color:var(--text)} .mv-ln b.amb{color:#d97706} .mv-ln b.red{color:var(--red)}
+.mv-delay{display:flex;align-items:center;gap:8px;padding:8px 14px}
+.mv-warn{color:var(--red);font-size:16px}
+.mv-tbl{padding:10px 12px}
+.mv-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#4b5563;margin-bottom:8px}
+.mv-legend select{height:28px;border:1px solid #d1d5db;border-radius:5px;font:inherit}
+.mv-bar{width:1px;height:14px;background:var(--line);margin:0 6px}
+.mv-sw{width:22px;height:12px;border-radius:2px;display:inline-block}
+.mv-sw.lo,.mv-c.lo{background:#e6f1fd}.mv-sw.mid,.mv-c.mid{background:#93c9f7}.mv-sw.hi,.mv-c.hi{background:#1769d6;color:#fff}
+.mv-sla{display:inline-block;width:8px;height:8px;border-radius:50%}
+.mv-sla.g{background:#16a34a}.mv-sla.a{background:#f59e0b}.mv-sla.r{background:#ef4444}
+.mv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.mv-dot.on{background:#16a34a}.mv-dot.off{background:#9ca3af}
+.mv-wrap{overflow-x:auto}
+.mv-wrap table{border-collapse:collapse;width:100%;min-width:1500px}
+.mv-wrap th{background:#f9fafb;font-weight:600;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mv-wrap td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.mv-wrap td:nth-child(-n+3){text-align:left}
+.mv-h.now{color:var(--primary)}
+.mv-c{position:relative;font-weight:600;min-width:52px;border-right:1px solid #fff}
+.mv-c .mv-sla{position:absolute;top:3px;right:3px}
+.mv-c.mv-na{color:#9ca3af;font-weight:400}
+.mv-sep{border-left:2px solid var(--line)}
+.mv-late{font-size:12px;color:var(--muted)} .mv-late.bad{color:var(--red)}
+.mv-empty{color:var(--muted);padding:24px!important}
+.mv-notes{padding:10px 14px;font-size:13px;color:#4b5563}
+.mv-notes ul{margin:6px 0 0;padding-left:18px}
 /* Trang Chi tiết phóng theo chữ chính 14px như Danh sách (Hưng 09/11). Tag trạng thái, công việc giữ 12px như Danh sách. */
 #vDetail{font-size:14px}
 #vDetail .kv{font-size:14px;grid-template-columns:140px 1fr;gap:8px 10px}
@@ -557,6 +614,9 @@ td.callcol{padding:4px 8px;font-size:0;overflow:visible}
     </div>
   </div>
 </div>
+
+<!-- ================= MÀN 3 (chỉ To-Be): HIỆU SUẤT PHÂN CÔNG, vẽ bởi tobe/17-management-view.js ================= -->
+<section id="vMgmt" class="hidden"></section><!--TOBE-HOOK-->
 
 <!-- ================= MÀN 2: CHI TIẾT YÊU CẦU ================= -->
 <section id="vDetail" class="hidden">
@@ -2474,6 +2534,37 @@ const TBT = {
   orderUpload: 'Upload ảnh',
   orderLevel2: 'Chuyển level 2',
   orderNote: 'Mô phỏng trang Chi tiết đơn hàng của RSA (iframe /history-orders/{orderId}), dựng theo CI v8.6.32 ngày 12/11. Mã đơn, sản phẩm, số tiền, nhân viên, cửa hàng là dữ liệu mẫu.',
+  // Management view: Hiệu suất phân công (MoM workshop BU 19/11 mục 1)
+  mvOpen: 'Hiệu suất phân công',
+  mvTitle: 'Hiệu suất phân công',
+  mvBack: '← Danh sách yêu cầu',
+  mvSample: 'Dữ liệu mẫu',
+  mvDate: 'Ngày', mvHours: 'Khung giờ', mvHoursVal: (n,t) => `${n}/${t} khung giờ`, mvAll: 'Chọn tất cả', mvNone: 'Bỏ chọn',
+  mvHoursErr: 'Vui lòng chọn ít nhất một khung giờ',
+  mvGroupLead: 'Nhóm/ Trưởng nhóm', mvAgentF: 'Nhân viên', mvFlow: 'Loại công việc', mvSlaF: 'Tình trạng SLA xử lý', mvCheckin: 'Trạng thái checkin',
+  mvAllOpt: 'Tất cả', mvSlaG: 'Trễ SLA ≤ 10%', mvSlaA: 'Trễ SLA 10–20%', mvSlaR: 'Trễ SLA > 20%',
+  mvSearch: 'Tìm kiếm', mvResetTip: 'Đặt lại bộ lọc mặc định',
+  mvOverview: 'Tổng quan hiệu suất',
+  mvKTotal: 'Tổng ticket', mvAsOf: (d,t) => `${d} · ${t}`,
+  mvKDoneAll: 'Ticket đã xử lý', mvKNotYet: 'Ticket chưa xử lý', mvUnasg: 'Chưa phân công', mvAssignedNotOpen: 'Đã phân công, chưa mở',
+  mvKLate: 'Ticket trễ SLA', mvRate: 'Tỉ lệ', mvKOnline: 'Sale online', mvKAsg: 'TG phân công TB', mvAsgSub: 'Từ lúc tạo ticket đến lúc giao cho agent',
+  mvDelay: t => `Thời gian ghi nhận tới <b>${t}</b>. Delay dữ liệu ≤ 5 phút.`, mvReload: 'Tải lại', mvReloaded: 'Đã tải lại số liệu',
+  mvLvLabel: 'Mức số lượng:', mvLo: 'Thấp', mvMid: 'Trung bình', mvHi: 'Cao', mvSalesSt: 'Trạng thái Sales:',
+  mvSort: 'Sắp xếp theo:', mvSortQty: 'Số lượng ticket', mvSortLate: 'Tỉ lệ trễ SLA', mvSortName: 'Tên nhân viên',
+  mvGroup: 'Nhóm', mvLead: 'Trưởng nhóm', mvAgent: 'Nhân viên', mvAssigned: 'Đã phân công', mvDoing: 'Đang xử lý', mvDone: 'Hoàn thành', mvTotal: 'Tổng', mvAct: 'Thao tác',
+  mvLate: 'Trễ SLA', mvCheckout: 'Checkout', mvCheckoutTip: 'Đề xuất: Sale Lead checkout agent khỏi ca. MoM 19/11 chưa nhắc, chưa làm trong demo.',
+  mvCellTip: (n,l,d) => `${n} ticket đã xử lý trong khung giờ (${d} Hoàn thành), ${l} trễ SLA`,
+  mvEmpty: 'Không có nhân viên phù hợp bộ lọc',
+  mvNoRight: 'Bạn không có quyền xem Hiệu suất phân công',
+  mvProp: 'ĐỀ XUẤT', mvPropTip: 'Ngoài phạm vi tối thiểu BU nêu ở MoM 19/11, BA đề xuất thêm, chưa ai xác nhận',
+  mvNotesTitle: 'Ghi chú cho BU (dữ liệu mẫu, chưa phải số thật)',
+  mvNotes: [
+    'BU yêu cầu (MoM 19/11): Sale Lead xem số ticket mỗi agent đã xử lý, chia theo khung giờ. Số liệu trễ tối đa 5 phút. Chỉ Sale Lead xem được.',
+    'Chưa chốt: "đã xử lý" đang đếm theo lúc agent ghi Kết quả xử lý. Nếu BU chốt đếm theo lúc ticket Hoàn thành thì số trong ô sẽ đổi.',
+    'Cách đọc: Tổng ticket = Đã xử lý + Chưa xử lý. Mỗi dòng: Tổng = Đã phân công + Đang xử lý + Hoàn thành.',
+    'Màu ô do BA đặt tạm: Thấp dưới 15, Trung bình 15–29, Cao từ 30 ticket mỗi khung giờ. Chấm SLA: tỉ lệ ticket trong ô xử lý đúng hạn.',
+    'Các thẻ Trễ SLA, Sale online, TG phân công TB và nút Checkout là đề xuất thêm, BU xem có cần không.',
+  ],
 };
 /* ---------- Dữ liệu minh họa thêm (chỉ nạp khi vào To-Be, gỡ khi về As-Is) ---------- */
 const TB_AG2 = AGENTS.find(a=>a.id!==ME.id);
@@ -3085,6 +3176,7 @@ function tbPaintSim(){
 function tbSetRole(mgr){
   SIM.isManager = !!mgr; const c = document.getElementById('simMgr'); if(c) c.checked = SIM.isManager; // giữ khớp ô của As-Is
   syncFilters(); refresh();
+  mvSyncBtn(); if(!SIM.isManager && mvIsOpen()) mvOpenRoute(); // Management view chỉ cho Sale Lead
 }
 function tbCrossAll(on){ FLOWS.forEach(f=>{ if(on) delete TB.cross[f.id]; else TB.cross[f.id]=false; }); TB.snap=null; state.page=1; render(); }
 function tbCross(id,on){ if(on) delete TB.cross[id]; else TB.cross[id]=false; TB.snap=null; state.page=1; render(); }
@@ -3109,6 +3201,7 @@ function tbSyncUI(){
     rs.onclick = () => { if(CALL.state!=='IDLE'){ toast('error', TBT.modeBusyErr); return; } location.hash = '#tobe'; location.reload(); }; }
   if(sw.nextElementSibling!==rs) sw.after(rs);
   rs.classList.toggle('hidden', !on);
+  mvSyncBtn(); if(!on && mvIsOpen()){ mvShow(false); vList.classList.remove('hidden'); } // Management view chỉ ở To-Be
   tbPaintSim(); tbMoveSim(on); tbAutoModalText(); if(on) tbAutoChips(); else autoChips.innerHTML='';
   tbMoveDate(on);
 }
@@ -3599,6 +3692,157 @@ function tbOnHangup(connected){
     if(had.length) toast('error', TBT.kqDropped); }
   // khách không bắt máy thì không còn kết quả nào phải ghi, bỏ nhắc "chưa ghi kết quả"
   if(!connected && TB.pending) ids.forEach(id=>TB.pending.ids.delete(id));
+}
+/* ---------- Management view: Hiệu suất phân công (chỉ To-Be, chỉ vai Sale Lead) ----------
+   Nguồn: MoM workshop BU 19/11/2026 mục 1 (05-review/notes/2026-11-19_MoM-workshop-BU_nhap.md).
+   Bố cục tham khảo ảnh màn "Hiệu suất phân công" production v8.6.35 Hưng gửi 10/12. Chưa xác minh màn đó là của CI.
+   - Đã chốt (MoM): Sale Lead xem số ticket mỗi agent đã xử lý theo khung giờ; số liệu trễ tối đa 5 phút; chỉ Sale Lead xem.
+   - BA suy ra / đề xuất: cách đếm "đã xử lý", ngưỡng màu, thẻ Trễ SLA, Sale online, TG phân công TB, nút Checkout.
+   - Toàn bộ số liệu là DỮ LIỆU MẪU sinh cố định theo seed, mọi con số tính từ cùng một bảng MV.cells. */
+const MV_HOURS = [7,8,9,10,11,12,13,14,15,16,17,18,19];
+const MV_NOW = {h:14, txt:'14:56:12'}; // Đồng hồ demo cố định để ảnh test không đổi theo giờ chạy
+const MV_LV = n => n>=30 ? 'hi' : n>=15 ? 'mid' : n>0 ? 'lo' : ''; // Ngưỡng màu: BA đặt
+const MV_SLA = p => p>=90 ? 'g' : p>=80 ? 'a' : 'r';
+const MV = {built:false, agents:[], cells:{}, open:{}, unassigned:{}, asgSec:[], f:null, sort:'qty'};
+function mvRand(seed){ let s = seed>>>0; return () => (s = (s*1664525 + 1013904223)>>>0) / 4294967296; }
+function mvBuild(){
+  if(MV.built) return; MV.built = true;
+  const r = mvRand(19112026);
+  const groups = [{g:'Nhóm Voucher', lead:'10021 - Lê Thu Hà'}, {g:'Nhóm Mãn tính', lead:'10034 - Trần Minh Khoa'}];
+  const names = ['10101 - Nguyễn Hoài An','10102 - Phạm Gia Bảo','10103 - Đỗ Ngọc Châu','10104 - Võ Thanh Duyên','10105 - Huỳnh Minh Đức',
+                 '10106 - Bùi Khánh Linh','10107 - Lý Quốc Huy','10108 - Đặng Mỹ Hạnh','10109 - Phan Tuấn Kiệt','10110 - Mai Thảo Vy'];
+  MV.agents = names.map((n,i)=>({id:n.slice(0,5), name:n, ...groups[i<5?0:1], online: i!==3 && i!==8, from: i%4===2 ? 8 : 7}));
+  MV.agents.forEach((a,i)=>{
+    const speed = 0.55 + r()*0.6;
+    MV.cells[a.id] = {}; MV.open[a.id] = {};
+    MV_HOURS.forEach(h=>{
+      if(h<a.from || h>MV_NOW.h || (!a.online && h===MV_NOW.h)) return; // agent offline: đã checkout trước khung hiện tại
+      const part = h===MV_NOW.h ? 0.95 : 1, sh = (h===12 ? 0.45 : 1); // 12h nghỉ trưa, khung hiện tại mới chạy gần hết
+      MV.cells[a.id][h] = {};
+      FLOWS.forEach((f,k)=>{
+        const base = [16,10,8][k];
+        const n = Math.round(base*speed*sh*part*(0.7+r()*0.6));
+        const late = i===7 ? Math.round(n*(0.12+r()*0.1)) : (r()<0.25 ? Math.round(n*r()*0.15) : 0);
+        const done = h<=MV_NOW.h-2 ? n - (r()<0.3?1:0) : Math.round(n*(0.6+r()*0.3)); // ticket xử lý lâu hơn chưa Hoàn thành
+        MV.cells[a.id][h][f.id] = {n, late, done:Math.max(0,done)};
+      });
+    });
+    FLOWS.forEach(f=>{ MV.open[a.id][f.id] = a.online ? Math.floor(r()*3) : 0; });
+  });
+  FLOWS.forEach((f,k)=>{ MV.unassigned[f.id] = [9,6,4][k]; });
+  MV.asgSec = Array.from({length:40}, ()=> 90 + Math.floor(r()*240));
+  MV.f = mvDefaults();
+}
+function mvDefaults(){ return {hours:MV_HOURS.slice(), group:'', agent:'', flow:'', sla:'', checkin:''}; }
+// Tổng hợp theo bộ lọc. "Đã xử lý" = agent đã ghi Kết quả xử lý trong khung giờ đó (BA suy ra, chờ BU chốt thời điểm Hoàn thành).
+function mvAgg(){
+  const f = MV.f, flows = f.flow ? [f.flow] : FLOWS.map(x=>x.id);
+  const rows = MV.agents.filter(a=> (!f.group || a.g===f.group) && (!f.agent || a.id===f.agent) && (!f.checkin || (f.checkin==='on')===a.online)).map(a=>{
+    const hrs = {}; let n=0, late=0, done=0;
+    MV_HOURS.forEach(h=>{
+      const c = MV.cells[a.id][h]; if(!c){ hrs[h]=null; return; }
+      if(!f.hours.includes(h)){ hrs[h]=undefined; return; }
+      const s = flows.reduce((o,id)=>({n:o.n+c[id].n, late:o.late+c[id].late, done:o.done+c[id].done}),{n:0,late:0,done:0});
+      hrs[h] = s; n+=s.n; late+=s.late; done+=s.done;
+    });
+    const open = flows.reduce((s,id)=>s+MV.open[a.id][id],0);
+    return {a, hrs, n, late, done, doing:n-done, open, total:n+open, latePct: n ? late*100/n : 0};
+  }).filter(x=> !f.sla || (f.sla==='g' ? x.latePct<=10 : f.sla==='a' ? x.latePct>10 && x.latePct<=20 : x.latePct>20));
+  const S = rows.reduce((o,x)=>({n:o.n+x.n, late:o.late+x.late, done:o.done+x.done, open:o.open+x.open}),{n:0,late:0,done:0,open:0});
+  S.unasg = (f.agent||f.group||f.checkin||f.sla) ? 0 : flows.reduce((s,id)=>s+MV.unassigned[id],0); // ticket chưa phân công không thuộc agent nào
+  S.notYet = S.unasg + S.open; S.total = S.n + S.notYet;
+  const ag = MV.agents.filter(a=>!f.group || a.g===f.group);
+  S.on = ag.filter(a=>a.online).length; S.off = ag.length - S.on;
+  const sec = Math.round(MV.asgSec.reduce((s,x)=>s+x,0)/MV.asgSec.length); S.asg = `${String(Math.floor(sec/60)).padStart(2,'0')} phút ${String(sec%60).padStart(2,'0')} giây`;
+  const k = MV.sort;
+  rows.sort((p,q)=> k==='name' ? p.a.name.localeCompare(q.a.name) : k==='late' ? q.latePct-p.latePct : q.n-p.n);
+  return {rows, S};
+}
+const mvFmt = n => n.toLocaleString('vi-VN');
+const mvPct = p => p.toFixed(2).replace('.',',').replace(/,00$/,'')+'%';
+const mvProp = t => `<span class="tb-b tb-b-ba" title="${TBT.mvPropTip}">${TBT.mvProp}</span>`;
+function mvOpts(list, val, all){ return `<option value="">${all}</option>` + list.map(([v,l])=>`<option value="${v}"${v===val?' selected':''}>${l}</option>`).join(''); }
+function mvRender(){
+  mvBuild();
+  const {rows, S} = mvAgg(), f = MV.f, T = TBT;
+  const groups = [...new Set(MV.agents.map(a=>a.g))];
+  const hourBox = MV_HOURS.map(h=>`<label><input type="checkbox" value="${h}" ${f.hours.includes(h)?'checked':''}> ${h}h</label>`).join('');
+  const card = (cls, title, big, sub, badge='') => `<div class="mv-card ${cls}"><div class="mv-ct">${title}${badge}</div><div class="mv-big">${big}</div>${sub}</div>`;
+  const line = (l,v,c='') => `<div class="mv-ln"><span>${l}</span><b class="${c}">${v}</b></div>`;
+  const today = new Date(); const dd = iso(today);
+  const head = `<tr><th>${T.mvGroup}</th><th>${T.mvLead}</th><th>${T.mvAgent}</th>${MV_HOURS.map(h=>`<th class="mv-h${h===MV_NOW.h?' now':''}">${h}h</th>`).join('')}<th class="mv-sep">${T.mvAssigned}</th><th>${T.mvDoing}</th><th>${T.mvDone}</th><th>${T.mvTotal}</th><th>${T.mvAct}</th></tr>`;
+  const body = rows.length ? rows.map(x=>`<tr><td>${x.a.g}</td><td>${x.a.lead}</td><td><span class="mv-dot ${x.a.online?'on':'off'}"></span>${x.a.name}</td>`
+      + MV_HOURS.map(h=>{ const c = x.hrs[h];
+          if(c===null || c===undefined) return `<td class="mv-c mv-na">${c===null && h<=MV_NOW.h ? '---' : '–'}</td>`;
+          const p = c.n ? (c.n-c.late)*100/c.n : 100;
+          return `<td class="mv-c ${MV_LV(c.n)}" title="${T.mvCellTip(c.n,c.late,c.done)}">${c.n}<i class="mv-sla ${MV_SLA(p)}"></i></td>`; }).join('')
+      + `<td class="mv-sep">${x.open}</td><td>${x.doing}</td><td>${x.done}</td>`
+      + `<td><b><span class="mv-dot ${x.a.online?'on':'off'}"></span>${x.total}</b><div class="mv-late${x.latePct>10?' bad':''}">${T.mvLate} ${mvPct(x.latePct)}</div></td>`
+      + `<td><button class="btn" disabled title="${T.mvCheckoutTip}">${T.mvCheckout}</button></td></tr>`).join('')
+    : `<tr><td colspan="${MV_HOURS.length+8}" class="mv-empty">${T.mvEmpty}</td></tr>`;
+  document.getElementById('vMgmt').innerHTML = `
+  <div class="mv-top"><span class="link" onclick="location.hash='#tobe/tickets'">${T.mvBack}</span><h1>${T.mvTitle}</h1><span class="mv-sample">${T.mvSample}</span></div>
+  <div class="card mv-filter">
+    <div><label>${T.mvDate}</label><input type="date" id="mvDate" value="${dd}" max="${dd}"></div>
+    <div class="mv-hours"><label><span class="req">*</span> ${T.mvHours}</label><button class="btn mv-hbtn" onclick="document.getElementById('mvHourPop').classList.toggle('hidden')">${T.mvHoursVal(f.hours.length, MV_HOURS.length)} ⌄</button>
+      <div id="mvHourPop" class="mv-hpop hidden">${hourBox}<div class="mv-hall"><a onclick="mvHoursAll(true)">${T.mvAll}</a> · <a onclick="mvHoursAll(false)">${T.mvNone}</a></div></div></div>
+    <div><label>${T.mvGroupLead}</label><select id="mvGroup">${mvOpts(groups.map(g=>[g,g]), f.group, T.mvAllOpt)}</select></div>
+    <div><label>${T.mvAgentF}</label><select id="mvAgentSel">${mvOpts(MV.agents.filter(a=>!f.group||a.g===f.group).map(a=>[a.id,a.name]), f.agent, T.mvAllOpt)}</select></div>
+    <div><label>${T.mvFlow}</label><select id="mvFlow">${mvOpts(FLOWS.map(x=>[x.id,x.name]), f.flow, T.mvAllOpt)}</select></div>
+    <div><label>${T.mvSlaF}</label><select id="mvSla">${mvOpts([['g',T.mvSlaG],['a',T.mvSlaA],['r',T.mvSlaR]], f.sla, T.mvAllOpt)}</select></div>
+    <div><label>${T.mvCheckin}</label><select id="mvCheckin">${mvOpts([['on','Online'],['off','Offline']], f.checkin, T.mvAllOpt)}</select></div>
+    <div class="mv-fbtn"><button class="btn pri" onclick="mvReset()" title="${T.mvResetTip}">⟳</button><button class="btn pri" onclick="mvApply()">${T.mvSearch}</button></div>
+  </div>
+  <h2 class="mv-h2">${T.mvOverview}</h2>
+  <div class="mv-cards">
+    ${card('c1', T.mvKTotal, mvFmt(S.total), `<div class="mv-sub">${T.mvAsOf(vn(dd), MV_NOW.txt.slice(0,5))}</div>`)}
+    ${card('c2', T.mvKDoneAll, mvFmt(S.n), line(T.mvDoing, mvFmt(S.n-S.done), 'amb') + line(T.mvDone, mvFmt(S.done)))}
+    ${card('c3', T.mvKNotYet, mvFmt(S.notYet), line(T.mvUnasg, mvFmt(S.unasg)) + line(T.mvAssignedNotOpen, mvFmt(S.open)))}
+    ${card('c4', T.mvKLate, mvFmt(S.late), line(T.mvRate, mvPct(S.n ? S.late*100/S.n : 0), 'red'), mvProp())}
+    ${card('c5', T.mvKOnline, mvFmt(S.on), line('Offline', mvFmt(S.off)), mvProp())}
+    ${card('c6', T.mvKAsg, S.asg, `<div class="mv-sub">${T.mvAsgSub}</div>`, mvProp())}
+  </div>
+  <div class="card mv-delay"><span class="mv-warn">⚠</span> ${T.mvDelay(MV_NOW.txt)}<span style="flex:1"></span><button class="btn" onclick="mvReload()">⟳ ${T.mvReload}</button></div>
+  <div class="card mv-tbl">
+    <div class="mv-legend"><b>${T.mvLvLabel}</b><span class="mv-sw lo"></span>${T.mvLo}<span class="mv-sw mid"></span>${T.mvMid}<span class="mv-sw hi"></span>${T.mvHi}
+      <span class="mv-bar"></span><b>SLA:</b><i class="mv-sla g"></i>≥90%<i class="mv-sla a"></i>80-89%<i class="mv-sla r"></i>&lt;80%
+      <span class="mv-bar"></span><b>${T.mvSalesSt}</b><span class="mv-dot on"></span>Online<span class="mv-dot off"></span>Offline
+      <span style="flex:1"></span><label>${T.mvSort} <select id="mvSort" onchange="MV.sort=this.value;mvRender()">${[['qty',T.mvSortQty],['late',T.mvSortLate],['name',T.mvSortName]].map(([v,l])=>`<option value="${v}"${v===MV.sort?' selected':''}>${l}</option>`).join('')}</select></label></div>
+    <div class="mv-wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>
+  </div>
+  <div class="card mv-notes"><b>${T.mvNotesTitle}</b><ul>${T.mvNotes.map(n=>`<li>${n}</li>`).join('')}</ul></div>`;
+  document.getElementById('mvGroup').onchange = e => { MV.f.group = e.target.value; MV.f.agent=''; const s=document.getElementById('mvAgentSel'); s.innerHTML = mvOpts(MV.agents.filter(a=>!e.target.value||a.g===e.target.value).map(a=>[a.id,a.name]), '', TBT.mvAllOpt); };
+}
+function mvReadForm(){
+  const g = id => document.getElementById(id).value;
+  const hrs = [...document.querySelectorAll('#mvHourPop input:checked')].map(x=>+x.value);
+  if(!hrs.length){ toast('error', TBT.mvHoursErr); return null; }
+  return {hours:hrs, group:g('mvGroup'), agent:g('mvAgentSel'), flow:g('mvFlow'), sla:g('mvSla'), checkin:g('mvCheckin')};
+}
+function mvApply(){ const f = mvReadForm(); if(!f) return; MV.f = f; mvRender(); }
+function mvReset(){ MV.f = mvDefaults(); mvRender(); }
+function mvReload(){ mvRender(); toast('success', TBT.mvReloaded); }
+function mvHoursAll(on){ document.querySelectorAll('#mvHourPop input').forEach(x=>x.checked=on); }
+// Nút mở màn: cạnh nút Làm lại demo, chỉ hiện ở To-Be khi vai Sale Lead (MoM 19/11 mục 1: chỉ Sale Lead xem)
+function mvSyncBtn(){
+  let b = document.getElementById('mvBtn'); const rs = document.getElementById('tbReset');
+  if(!rs) return;
+  if(!b){ b = document.createElement('button'); b.id='mvBtn'; b.className='btn mv-open'; b.textContent = TBT.mvOpen; b.onclick = () => { location.hash = '#tobe/hieu-suat'; }; }
+  if(rs.nextElementSibling!==b) rs.after(b);
+  b.classList.toggle('hidden', !(MODE==='tobe' && SIM.isManager));
+}
+function mvShow(on){
+  const v = document.getElementById('vMgmt'); if(!v) return;
+  v.classList.toggle('hidden', !on);
+  const cr = document.querySelector('.top .crumb b'); if(cr) cr.textContent = on ? TBT.mvTitle : 'Call Center Hub';
+  if(on){ vList.classList.add('hidden'); vDetail.classList.add('hidden'); window.scrollTo(0,0); }
+}
+function mvIsOpen(){ const v = document.getElementById('vMgmt'); return !!v && !v.classList.contains('hidden'); }
+// Router gọi: mở màn nếu đủ quyền, không thì báo lỗi và về Danh sách
+function mvOpenRoute(){
+  if(MODE!=='tobe' && typeof tbSetMode==='function') tbSetMode('tobe');
+  if(!SIM.isManager){ toast('error', TBT.mvNoRight); mvShow(false); vList.classList.remove('hidden'); history.replaceState(null,'','#tobe/tickets'); render(); return; }
+  mvRender(); mvShow(true);
 }
 /* ---------- LIST ---------- */
 const state = {page:1, size:10};
@@ -4106,6 +4350,7 @@ function navDefaults(){
 }
 const navSame = (a,b) => Array.isArray(a) ? (a.length===b.length && a.every(v=>b.includes(v))) : a===b;
 function navHash(){
+  if(typeof mvIsOpen==='function' && mvIsOpen()) return '#tobe/hieu-suat'; /*TOBE-HOOK: Management view*/
   const base = MODE==='tobe' ? '#tobe/tickets' : '#/tickets', p = new URLSearchParams();
   if(!vDetail.classList.contains('hidden') && CUR){
     const on = rTabs.querySelector('.on'), first = rTabs.firstElementChild;
@@ -4129,6 +4374,8 @@ function navSync(){
 function navApply(hash){
   NAV.applying = true;
   try{
+    if(/^#tobe\/hieu-suat/.test(hash||'')){ mvOpenRoute(); return; } /*TOBE-HOOK: Management view (MoM 19/11 mục 1)*/
+    if(typeof mvIsOpen==='function' && mvIsOpen()){ mvShow(false); vList.classList.remove('hidden'); }
     const m = /^#(tobe)?\/?(tickets)?(?:\/([^?]+))?(?:\?(.*))?$/.exec(hash||'') || [];
     const want = m[1] ? 'tobe' : 'asis', p = new URLSearchParams(m[4]||'');
     if(want!==MODE && typeof tbSetMode==='function') tbSetMode(want);
