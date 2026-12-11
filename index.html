@@ -533,6 +533,7 @@ td.callcol{padding:4px 8px;font-size:0;overflow:visible}
 .mv-wrap td:first-child{text-align:left;white-space:nowrap}
 .mv-pager{display:flex;align-items:center;gap:4px;padding-top:10px;font-size:13px;color:var(--muted)}
 .mv-pager .btn{min-width:32px;padding:4px 8px}
+.mv-cards{grid-template-columns:repeat(3,1fr)}
 /* Trang Chi tiết phóng theo chữ chính 14px như Danh sách (Hưng 09/11). Tag trạng thái, công việc giữ 12px như Danh sách. */
 #vDetail{font-size:14px}
 #vDetail .kv{font-size:14px;grid-template-columns:140px 1fr;gap:8px 10px}
@@ -2569,10 +2570,10 @@ const TBT = {
   mvNotes: [
     'BU yêu cầu (MoM 19/11): Sale Lead xem số ticket mỗi agent đã xử lý, chia theo khung giờ. Số liệu trễ tối đa 5 phút. Chỉ Sale Lead xem được.',
     'Chưa chốt: "đã xử lý" đang đếm theo lúc agent ghi Kết quả xử lý. Nếu BU chốt đếm theo lúc ticket Hoàn thành thì số trong ô sẽ đổi.',
-    'Cách đọc: Tổng ticket = Đã xử lý + Chưa xử lý. Mỗi dòng: Tổng = Đã phân công + Đang xử lý + Hoàn thành.',
+    'Cách đọc mỗi dòng: Tổng = Đã phân công + Đang xử lý + Hoàn thành.',
     'Màu ô do BA đặt tạm: Thấp dưới 15, Trung bình 15–29, Cao từ 30 ticket mỗi khung giờ.',
     'CCH chưa có nhóm và trưởng nhóm, nên Sale Lead thấy toàn bộ nhân viên, chia 20 người mỗi trang. Có ô tìm theo mã hoặc tên.',
-    'Thẻ TG phân công TB và nút Checkout là đề xuất thêm, BU xem có cần không.',
+    'Nút Checkout là đề xuất thêm, BU xem có cần không.',
   ],
 };
 /* ---------- Dữ liệu minh họa thêm (chỉ nạp khi vào To-Be, gỡ khi về As-Is) ---------- */
@@ -3707,7 +3708,8 @@ function tbOnHangup(connected){
    Bố cục tham khảo ảnh màn "Hiệu suất phân công" production v8.6.35 Hưng gửi 10/12.
    Hưng 10/12: CCH chưa có SLA, chưa có nhóm, chưa có trưởng nhóm → bỏ hết các phần đó. Sale Lead thấy toàn bộ agent, chia trang.
    - Đã chốt (MoM): Sale Lead xem số ticket mỗi agent đã xử lý theo khung giờ; số liệu trễ tối đa 5 phút; chỉ Sale Lead xem.
-   - BA suy ra / đề xuất: cách đếm "đã xử lý", ngưỡng màu, thẻ TG phân công TB, nút Checkout, 20 agent mỗi trang.
+   - BA suy ra / đề xuất: cách đếm "đã xử lý", ngưỡng màu, nút Checkout, 20 agent mỗi trang.
+   - Hưng 11/12: bỏ thẻ Tổng ticket và thẻ TG phân công TB.
    - Online/offline: CCH có trạng thái này (routing_policy.auto_return_on_offline, SRC-002 §3).
    - Toàn bộ số liệu là DỮ LIỆU MẪU sinh cố định theo seed, mọi con số tính từ cùng một bảng MV.cells. */
 const MV_HOURS = [7,8,9,10,11,12,13,14,15,16,17,18,19];
@@ -3805,11 +3807,9 @@ function mvRender(){
   </div>
   <h2 class="mv-h2">${T.mvOverview}</h2>
   <div class="mv-cards">
-    ${card('c1', T.mvKTotal, mvFmt(S.total), `<div class="mv-sub">${T.mvAsOf(vn(dd), MV_NOW.txt.slice(0,5))}</div>`)}
     ${card('c2', T.mvKDoneAll, mvFmt(S.n), line(T.mvDoing, mvFmt(S.n-S.done), 'amb') + line(T.mvDone, mvFmt(S.done)))}
     ${card('c3', T.mvKNotYet, mvFmt(S.notYet), line(T.mvUnasg, mvFmt(S.unasg)) + line(T.mvAssignedNotOpen, mvFmt(S.open)))}
     ${card('c5', T.mvKOnline, mvFmt(S.on), line('Offline', mvFmt(S.off)))}
-    ${card('c6', T.mvKAsg, S.asg, `<div class="mv-sub">${T.mvAsgSub}</div>`, mvProp())}
   </div>
   <div class="card mv-delay"><span class="mv-warn">⚠</span> ${T.mvDelay(MV_NOW.txt)}<span style="flex:1"></span><button class="btn" onclick="mvReload()">⟳ ${T.mvReload}</button></div>
   <div class="card mv-tbl">
